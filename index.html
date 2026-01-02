@@ -1,0 +1,95 @@
+<!-- ======================= index.html ======================= -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Ti ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 🌸 PÉTALOS INFINITOS */
+    .petals span {
+      position: absolute;
+      top: -10%;
+      font-size: 1.8rem;
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+    .petals span:nth-child(1) { left: 10%; animation-duration: 12s; }
+    .petals span:nth-child(2) { left: 30%; animation-duration: 10s; }
+    .petals span:nth-child(3) { left: 50%; animation-duration: 14s; }
+    .petals span:nth-child(4) { left: 70%; animation-duration: 11s; }
+    .petals span:nth-child(5) { left: 90%; animation-duration: 13s; }
+    @keyframes fall {
+      from { transform: translateY(-10vh) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* SOBRE */
+    .envelope-container { width: 320px; height: 220px; cursor: pointer; position: relative; }
+    .envelope { width: 100%; height: 100%; background: #ff6f91; border-radius: 15px; }
+    .envelope::before {
+      content: ''; position: absolute; inset: 0; background: #ff8fab;
+      clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 15px;
+    }
+    .envelope-text { position: absolute; width: 100%; top: 50%; text-align: center; color: white; font-weight: 600; }
+
+    /* CARTA */
+    .card {
+      position: absolute; max-width: 700px; width: 90%; background: rgba(255,255,255,0.95);
+      padding: 40px; border-radius: 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      opacity: 0; transform: translateY(50px); transition: 1s; pointer-events: none;
+    }
+    .card.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    h1 { font-family: 'Playfair Display', serif; text-align: center; margin-bottom: 20px; }
+    .letter { white-space: pre-line; line-height: 1.8; margin-bottom: 25px; }
+    .poem { background: #fff5f6; padding: 20px; border-left: 5px solid #ff6f91; margin-bottom: 20px; }
+    .signature { text-align: right; font-weight: 600; }
+
+    .btn {
+      display: block; margin: 25px auto 0; padding: 12px 25px;
+      border-radius: 30px; background: #ff6f91; color: white; text-decoration: none;
+      text-align: center; font-weight: 600;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="petals"><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span></div>
+
+  <div class="envelope-container" id="openEnvelope">
+    <div class="envelope"></div>
+    <div class="envelope-text">Ábreme ❤️</div>
+  </div>
+
+  <div class="card" id="letterCard">
+    <h1>Para usted my love</h1>
+    <div class="letter">Hola mi anai,Esta carta es un pedacito de todo lo que siento por ti y lo que hemos pasado.      bueno este es un pedacito de lo que siento con subidas y bajas con amor y desprecio aveces pero que te digo hoy ya no ivamos a estar mas pero lo que me isiste me dejaste flechado el pedir el sorry y reafirmaste lo que pensaba de ti  como el cuerpo se olvida pero lo que eres eso no se va ni por el tiempo por eso estoi aqui para q cuando estes mal y no pueda estar yo o quien sea no  estes sola yo no puedo estar hay pero esto pueda ayudarte en tus momentos pero quiero que sepas que capas esto se acabe mañana o no quien sabe pero por el momento eres my love cuidate ya no te puedo decir no te dejes detonar jajajaj pero haora te dire  por lo en q verdad me gustas por algo mas importante no cambies y dejes de sonreir que pena que nunca logramos algo pero aqui estoi sabiando q esto no es nada para ti pero para que sepas lo que vales y no aceptes nada menos lo que me molestaria esque no te valores tu y aceptes a alguien que no te de nada pero en el corazon no mandamos ya sabes como yo estoi aqui migajenado por que quiero que estes bien mi chamo love </div>
+    <div class="poem">Eres mi casualidad más bonita y espero que estes bien . y un poema Tengo muchas cosas que decirte, pero prefiero demostrártelas</div>
+    <div class="signature">Con amor,<br><strong>[tu migaero con amor]</strong></div>
+
+    <!-- 👉 LLEVA A OTRA PÁGINA -->
+    <a href="surprise.html" class="btn">Ver sorpresa </a>
+  </div>
+
+  <script>
+    openEnvelope.onclick = () => {
+      openEnvelope.classList.add('hidden');
+      letterCard.classList.add('show');
+    };
+  </script>
+</body>
+</html>
